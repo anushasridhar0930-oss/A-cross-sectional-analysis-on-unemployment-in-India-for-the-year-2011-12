@@ -1,0 +1,87 @@
+browse
+des
+summ
+graph box LFPR
+graph box WPR
+graph box GSDPGR
+graph box LitPR
+graph box PD
+graph box UR
+graph hbox WPR LFPR GSDPGR LitR PD UR
+reg UR LFPR WPR GSDPGR LitR PD
+cprplot LFPR
+cprplot WPR
+cprplot GSDPGR
+cprplot LitR
+cprplot PD
+gen lGSDPGR = log(GSDPGR)
+gen lLitR = log(LitR)
+gen lPD = log(PD)
+reg UR LFPR WPR lGSDPGR lLitR lPD
+cprplot lGSDPGR
+cprplot lLitR
+cprplot lPD
+gen h=log(log (LitR))
+gen i=log(log (PD))
+reg UR LFPR WPR g h i
+cprplot g
+cprplot h
+cprplot i
+gen m = GSDPGR*log(GSDPGR)
+gen n = LitR*log(LitR)
+gen p = PD*log(PD)
+reg UR LFPR WPR m n p
+cprplot m
+cprplot n
+cprplot p
+boxtid reg UR LFPR
+boxtid reg UR WPR
+boxtid reg UR GSDPGR
+boxtid reg UR LitR
+boxtid reg UR PD
+boxtid reg UR GSDPGR LitR PD
+reg UR LFPR WPR GSDPGR LitR PD
+predict e, resid
+summ e
+predict r, rstudent
+gen std_e = (e - 4.66e-09)/ 1.538808 
+predict SR, rstandard
+rvpplot LFPR
+rvpplot WPR
+rvpplot GSDPGR
+rvpplot LitR
+rvpplot PD
+rvfplot
+estat hettest
+gen lUR = log(UR)
+reg lUR LFPR WPR GSDPGR LitR PD
+estat hettest
+qqplot SR std_e
+swilk e
+predict w, hat
+summ w
+scatter std_e URhat
+scatter r URhat
+reg lUR LFPR WPR GSDPGR LitR PD
+reg lUR LFPR WPR 
+reg lUR LFPR GSDPGR LitR 
+reg lUR LFPR WPR GSDPGR PD
+reg lUR LFPR WPR GSDPGR 
+reg lUR LFPR WPR GSDPGR LitR  
+predict cooks, cooksd
+scatter cooks e w
+reg lUR LFPR WPR GSDPGR LitR PD
+oneway lUR LFPR
+oneway lUR WPR
+oneway lUR GSDPGR
+oneway lUR LitR
+oneway lUR PD
+reg lUR LFPR WPR GSDPGR LitR PD
+vif
+estat vif
+reg lUR LFPR GSDPGR LitR PD
+vif
+estat vif
+reg lUR WPR GSDPGR LitR PD
+vif
+estat vif
